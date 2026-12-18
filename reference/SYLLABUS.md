@@ -817,14 +817,16 @@ Each brief has the same parts.
      So `LeanTest` runs the tests in a worker process, the same program started again.
      A test that stops its worker is reported as failed ("Not finished yet: this test reached a `sorry`."), or as an error for another crash, and a new worker carries on with the next test.
   3. *The test program asks Lean what is unfinished.*
-     While a solution file still has a `sorry`, the test program runs `lean` once on a file of `#print axioms` lines, one for each name of the test file that belongs to the solution's namespace.
+     Before the tests, the test program runs `lean` once on a file of `#print axioms` lines, one for each name of the test file that belongs to the solution's namespace.
      A test that names a declaration that depends on `sorry`, also through a lemma, fails without being run: "Not finished yet: `Name` still depends on `sorry`."
      So an unfinished proof fails, although proofs are not part of the compiled program.
-     `lake test` names the compiler in the variable `LEAN`, and the test runner's `bin/fast-run.sh` sets the same variable.
+     Lean is the judge, not a search for the word: `admit` and `stop` are other ways to write `sorry`, and a proof closed with `admit` fails in the same way.
+     `lake test` names the compiler in the variable `LEAN`, so every local run asks.
+     The test runner's `bin/fast-run.sh` sets the variable only when the compiler reported `declaration uses sorry`, so a finished solution pays nothing for it there.
   4. *The build accepts a `sorry` and nothing else.*
      `templates/lakefile.toml` passes `-DwarningAsError=true -Dwarn.sorry=false`: a `sorry` is not reported by the compiler, and every other warning is an error.
      The test runner compiles strictly first, and compiles a solution that mentions `sorry` a second time with `-Dwarn.sorry=false`.
-- **A `sorry` never passes:** when every test passes and a solution file still has a `sorry`, the local summary ends with "NOT FINISHED", names the file and exits with 1, and the test runner reports an error that names the `sorry`.
+- **A `sorry` never passes:** when every test passes and a solution file still has a `sorry`, or the test file names an unfinished declaration outside its tests (the `theorem check` of `reverse-list`), the local summary ends with "NOT FINISHED", names the file or the declaration and exits with 1, and the test runner reports an error that names the `sorry`.
   `bin/verify-exercises` therefore still rejects an example or an exemplar with a `sorry`.
 - **State (2026-12-18):** the track's half is pull request 6 of this repository: `templates/`, the copy in every practice and concept exercise, `docs/TESTS.md` and `exercises/shared/.docs/tests.md`.
   The test runner's half (`bin/fast-run.sh` and the same `Test.lean`) is draft pull request 1 of `oxe-i/lean-test-runner`.
@@ -838,6 +840,7 @@ Each brief has the same parts.
   - A constant that is `sorry` stops the program at start-up, workers included (rule 3 of the accretive stubs).
     Locally the student sees the panic, and the test runner reports an error that names the `sorry`.
     Among the concept exercises only `cartographers-ledger` has one, in task 1; `docs/TESTS.md` explains the case.
+  - A declaration that is closed with `admit`, and that no test and no tested declaration uses, is not noticed locally, while the test runner reports it as an error.
 - **Not a shortcut:** `panic! "not implemented"` in place of `sorry`.
   Its parameters are unused, which the linter reports as an error; it needs an `Inhabited` instance, which the types of several exercises do not have; and it returns the default value (`0`, `false`, `""`, `[]`, `none`) and goes on, so a test that expects that value passes for a task that is not done.
 - **Decision (2026-12-15):** keep `sorry` in the stubs, as the practice exercises do.
