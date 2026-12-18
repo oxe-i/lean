@@ -14,14 +14,12 @@ lake test
 
 A stub has a `sorry` wherever your code goes.
 You do not have to replace every `sorry` before you run the tests.
-Lean warns about each declaration that still uses one, and a test that reaches a `sorry` fails with the message `Not finished yet`.
-The other tests run as usual.
+A test of a function or a theorem that still depends on a `sorry` fails with the message `Not finished yet`, and the other tests run as usual.
 So in an exercise with several tasks, you can solve the first task, run the tests, and go on to the next task.
 
-A proof is never run, so the test of a theorem passes even while its proof is `sorry`.
-For this reason the summary ends with `NOT FINISHED`, and not with `ALL TESTS PASSED`, as long as your solution still has a `sorry`.
-
-The online test runner is stricter than `lake test`: there, any warning from Lean is an error.
+`lake test` and the online test runner report the same results.
+In both, a `sorry` is the only thing that Lean may warn about: any other warning, such as an unused variable, is an error.
+A solution is finished when no `sorry` is left, and until then the summary does not say `ALL TESTS PASSED`.
 
 ## Solving the exercise
 

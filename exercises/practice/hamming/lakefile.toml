@@ -2,6 +2,7 @@ name = "hamming"
 version = "0.1.0"
 defaultTargets = ["HammingTest"]
 testDriver = "HammingTest"
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"
