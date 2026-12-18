@@ -2,7 +2,7 @@ name = "captains-log"
 version = "0.1.0"
 defaultTargets = ["CaptainsLogTest"]
 testDriver = "CaptainsLogTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

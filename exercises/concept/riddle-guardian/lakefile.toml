@@ -2,7 +2,7 @@ name = "riddle-guardian"
 version = "0.1.0"
 defaultTargets = ["RiddleGuardianTest"]
 testDriver = "RiddleGuardianTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

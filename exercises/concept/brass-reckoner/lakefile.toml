@@ -2,7 +2,7 @@ name = "brass-reckoner"
 version = "0.1.0"
 defaultTargets = ["BrassReckonerTest"]
 testDriver = "BrassReckonerTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

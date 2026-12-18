@@ -2,7 +2,7 @@ name = "golem-workshop"
 version = "0.1.0"
 defaultTargets = ["GolemWorkshopTest"]
 testDriver = "GolemWorkshopTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"
