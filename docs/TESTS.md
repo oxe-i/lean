@@ -21,6 +21,10 @@ So in an exercise with several tasks, you can solve the first task, run the test
 In both, a `sorry` is the only thing that Lean may warn about: any other warning, such as an unused variable, is an error.
 A solution is finished when no `sorry` is left, and until then the summary does not say `ALL TESTS PASSED`.
 
+One case is different: a definition without parameters, such as `def total : Nat := sorry`, is computed when the test program starts.
+While it is `sorry`, the program stops with `INTERNAL PANIC: executed 'sorry'` before any test runs, and the online test runner reports an error.
+Define such values first.
+
 ## Solving the exercise
 
 A solution to an exercise is a Lean module.
