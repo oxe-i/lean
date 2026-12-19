@@ -60,9 +60,9 @@ Remove or comment out such an `#eval` until you have written the function.
 
 ## Tests that do not finish
 
-A test that has not finished after 3 seconds is stopped, and fails with a message that asks whether there is a loop that never ends, or a recursion that never reaches its base case.
+A test that takes too long is stopped, and fails with a message that asks whether there is a loop that never ends, or a recursion that never reaches its base case.
 The other tests still run.
-On the online test runner, a solution that Lean is still checking after 14 seconds, for example because of an `#eval` that never ends, is stopped with a message that says so.
+On the online test runner, a solution that Lean takes too long to check, for example because of an `#eval` that never ends, is stopped with a message that says so.
 
 ## Solving the exercise
 
