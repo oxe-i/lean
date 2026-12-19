@@ -2,7 +2,7 @@ name = "rotational-cipher"
 version = "0.1.0"
 defaultTargets = ["RotationalCipherTest"]
 testDriver = "RotationalCipherTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

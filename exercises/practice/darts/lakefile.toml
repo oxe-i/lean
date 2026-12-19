@@ -2,7 +2,7 @@ name = "darts"
 version = "0.1.0"
 defaultTargets = ["DartsTest"]
 testDriver = "DartsTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

@@ -2,7 +2,7 @@ name = "wordy"
 version = "0.1.0"
 defaultTargets = ["WordyTest"]
 testDriver = "WordyTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

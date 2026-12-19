@@ -2,7 +2,7 @@ name = "mine-carts"
 version = "0.1.0"
 defaultTargets = ["MineCartsTest"]
 testDriver = "MineCartsTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

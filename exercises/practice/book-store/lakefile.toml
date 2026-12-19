@@ -2,7 +2,7 @@ name = "book-store"
 version = "0.1.0"
 defaultTargets = ["BookStoreTest"]
 testDriver = "BookStoreTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

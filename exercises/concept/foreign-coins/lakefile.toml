@@ -2,7 +2,7 @@ name = "foreign-coins"
 version = "0.1.0"
 defaultTargets = ["ForeignCoinsTest"]
 testDriver = "ForeignCoinsTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

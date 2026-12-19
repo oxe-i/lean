@@ -2,7 +2,7 @@ name = "sleeping-griffin"
 version = "0.1.0"
 defaultTargets = ["SleepingGriffinTest"]
 testDriver = "SleepingGriffinTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

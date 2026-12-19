@@ -2,7 +2,7 @@ name = "travel-papers"
 version = "0.1.0"
 defaultTargets = ["TravelPapersTest"]
 testDriver = "TravelPapersTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

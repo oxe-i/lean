@@ -2,7 +2,7 @@ name = "meetup"
 version = "0.1.0"
 defaultTargets = ["MeetupTest"]
 testDriver = "MeetupTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

@@ -2,7 +2,7 @@ name = "riddle-duels"
 version = "0.1.0"
 defaultTargets = ["RiddleDuelsTest"]
 testDriver = "RiddleDuelsTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

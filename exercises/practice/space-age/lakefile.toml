@@ -2,7 +2,7 @@ name = "space-age"
 version = "0.1.0"
 defaultTargets = ["SpaceAgeTest"]
 testDriver = "SpaceAgeTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"

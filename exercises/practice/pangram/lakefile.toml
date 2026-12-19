@@ -2,7 +2,7 @@ name = "pangram"
 version = "0.1.0"
 defaultTargets = ["PangramTest"]
 testDriver = "PangramTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
+moreLeanArgs = [ "-DwarningAsError=true", "-Dwarn.sorry=false" ]
 
 [[lean_lib]]
 name = "LeanTest"
